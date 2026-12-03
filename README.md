@@ -176,6 +176,7 @@ PonyTail是跨领域的最短正确路径理念，不是开发专用Skill：简�
 - 4.0 Skill 入口（只读历史）：legion/skills/wuji-legion-4-0/SKILL.md
 - 5.0动效专家有界指引与launcher：legion/skills/wuji-legion-5-0/references/motion-graphics.md；legion/skills/wuji-legion-5-0/scripts/motion-graphics.mjs
 - 5.0活动专家集：`catalog/p3/expert-roster-5.0.json`（26个按需专家）；58项P3目录 `catalog/p3/experts.json` 仅作合并来源，不参与并列派发。直接专家manifest与release：`catalog/p3/direct-expert-manifest.json`、`catalog/p3/catalog-release-5.0.json`。
+- 公开情报搜集由现有「调研与资料核查专家」承接；Scrapling 0.5.2 作为项目隔离、按需调用的网页采集工具，见 [配套指引](legion/skills/wuji-legion-5-0/references/scrapling.md)。本机 HTTP 采集观察与正式专家专业准入分开记录，不扩张为动态浏览器、反爬或全部调研效果已验收。
 - 专家卡：`legion/skills/wuji-legion-5-0/experts/`；名录/来源映射校验：`py -3.12 tools/validate_expert_roster.py`；完整目录绑定校验：`py -3.12 tools/validate_5_catalog.py`。校验只确认结构、映射和哈希，不证明专业效果；本地工具链目前只有动效角色具备有界实测准入。
 - 4.0历史委派目录（只读）：catalog/p3/delegation-manifest.json
 

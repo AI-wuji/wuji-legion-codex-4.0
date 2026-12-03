@@ -1,0 +1,2 @@
+# Project-isolated public-web collection for wuji-researcher; no MCP extra.
+scrapling[fetchers,rag]==0.5.2

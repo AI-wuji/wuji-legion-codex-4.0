@@ -1,0 +1,10 @@
+# Canonical bytes for the 5.0 package and its hash-bound catalog.
+/AGENTS.md text eol=lf
+/README.md text eol=lf
+/docs/wuji-legion-5.0-quickstart.md text eol=lf
+/legion/task-entry-5.0.json text eol=lf
+/catalog/p3/catalog-release-5.0.json text eol=lf
+/catalog/p3/direct-expert-manifest.json text eol=lf
+/catalog/p3/expert-roster-5.0.json text eol=lf
+/catalog/p3/experts.json text eol=lf
+/legion/skills/wuji-legion-5-0/** text eol=lf

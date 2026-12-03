@@ -26,11 +26,11 @@
 
 2026-11-04 在 Windows 上以单浏览器完成 `doctor → new → look --at → render --workers 1 → qa`。隔离工程成功导出 1920×1080、24fps、8 秒 MP4，`look` 真实生成了 PNG，渲染通过；示范工程的 `qa` 对停帧和硬切有提示，该示范只用于验证工具链，不作为成片质量验收。上游全量测试 154 项：139 通过、6 失败、9 跳过；失败包括 Windows 专用路径/命令假设、性能阈值、示例音乐语法和较慢的素材抽取/MOV/WebM/GIF 渲染超时。因此本次只确认 Windows 单工 MP4 核心链路；并行渲染、这些导出格式及新版本评论修改尚未重新准入。旧版本的一次真实浏览器评论记录不能自动证明新版本同样通过。
 
-首次安装时，如果 `.dev/tools/huashu-motion-0.3.1.tgz` 尚未缓存，先通过本机 FluxDown 下载锁定提交的源码 ZIP：向 `http://127.0.0.1:17800/download` 发送带 `X-FluxDown-Client: codex` 的 POST JSON，`url` 为 `https://codeload.github.com/alchaincyf/huashu-motion/zip/52467f99c602b76ba86d511d37acdfe93fa1e16e`。等待 FluxDown 任务完成后，将实际保存路径传给安装器；安装器会核对归档目录、包名、版本和最终 npm 包 SHA-512，不自行联网下载。已缓存归档时无需再提供 ZIP。
+首次安装时，如果 `.dev/tools/huashu-motion-0.3.1.tgz` 尚未缓存，用本机 Ghost Downloader 下载锁定提交的源码 ZIP：`https://codeload.github.com/alchaincyf/huashu-motion/zip/52467f99c602b76ba86d511d37acdfe93fa1e16e`。在应用中确认任务完成后，将实际保存路径传给安装器；安装器会核对归档目录、包名、版本和最终 npm 包 SHA-512，不自行联网下载。已缓存归档时无需再下载。
 
 ```powershell
 # First-time project-local setup; never installs global tools.
-python legion/skills/wuji-legion-5-0/scripts/setup_motion_graphics.py --root E:/wuji-projects/wuji-legion-codex-4.0 --ffmpeg E:/path/to/ffmpeg.exe --motion-source-zip E:/path/to/completed-fluxdown-archive.zip
+python legion/skills/wuji-legion-5-0/scripts/setup_motion_graphics.py --root E:/wuji-projects/wuji-legion-codex-4.0 --ffmpeg E:/path/to/ffmpeg.exe --motion-source-zip E:/path/to/completed-source-archive.zip
 
 node legion/skills/wuji-legion-5-0/scripts/motion-graphics.mjs --root E:/wuji-projects/wuji-legion-codex-4.0 doctor
 node legion/skills/wuji-legion-5-0/scripts/motion-graphics.mjs --root E:/wuji-projects/wuji-legion-codex-4.0 help

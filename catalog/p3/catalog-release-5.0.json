@@ -4,14 +4,14 @@
   "state": "consolidated_26_expert_roster_one_bounded_local_tool_consumer",
   "catalog": {
     "path": "catalog/p3/experts.json",
-    "sha256": "1243c348a8a8c41f29f4a3d87a5906c80ebc036443ff85f8869c7f1f18932f65",
+    "sha256": "bb8febb748aa71064d1c0529677d08b99d4e5058b005b01d39c7e3b6576febe0",
     "role_count": 58,
     "baseline_design_role_count": 57,
     "bounded_consumer_extension_count": 1
   },
   "direct_expert_manifest": {
     "path": "catalog/p3/direct-expert-manifest.json",
-    "sha256": "847919559154581c75998280a9d5db53cefe6e41261e532877d22b895aca81f9"
+    "sha256": "8f9af87bb50c20cbdff25feda3b2ec66e917d008a2159d9663b0e7ec68a5402d"
   },
   "provenance": {
     "design_source": "docs/expert-design-map.json",
@@ -42,7 +42,7 @@
       "state": "bounded_current_project_consumer",
       "scope": "Current project-local Windows code animation creation and one actual browser-comment revision",
       "brief": "legion/skills/wuji-legion-5-0/references/motion-graphics.md",
-      "brief_sha256": "96bde9c7707ea3f343ddd69c6cf8754b7d1b9e6e552d5e9460238972fb2eb69a",
+      "brief_sha256": "1448cb5748798f613408d47d5a402fba6664035b1ead6216a478afb24c2e110d",
       "launcher": "legion/skills/wuji-legion-5-0/scripts/motion-graphics.mjs",
       "launcher_sha256": "ce9e27a043c68ffbc05b2c2d67a47ca9b8559254f4c45ce87a0a28f262b26ec7",
       "evidence": {

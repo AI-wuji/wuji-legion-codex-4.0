@@ -21,7 +21,7 @@
 
 ## 26个按需专家
 
-正式专家集以 `catalog/p3/expert-roster-5.0.json` 为准；每位专家的用户可见中文功能名见 `display_name_zh`，角色定义和可用范围见本目录 `experts/`。面向用户展示或介绍专家时必须使用中文功能名，内部英文 ID 只用于路由和代码引用，不能单独作为展示名称。表内 P3 ID 是被合并的设计来源，不是额外可派发的角色。阿极按任务启用一个或多个互不冲突的专家实例，并把完整角色卡、当前目标、范围和验收条件放入原生子代理任务。
+正式专家集以 `catalog/p3/expert-roster-5.0.json` 为准；每位专家的用户可见中文功能名见 `display_name_zh`，全局安装不依赖项目名录文件，直接使用下表的中文功能名和随包的 `../experts/` 职责卡。面向用户展示或介绍专家时必须使用中文功能名，内部英文 ID 只用于路由和代码引用，不能单独作为展示名称。表内 P3 ID 是被合并的设计来源，不是额外可派发的角色。阿极按任务启用一个或多个互不冲突的专家实例，并把完整角色卡、当前目标、范围和验收条件放入原生子代理任务。
 
 | 中文功能名（内部ID） | 合并职责来源 | 可派发能力 |
 |---|---|---|
@@ -36,7 +36,7 @@
 | 数据分析专家 (`wuji-data-analyst`) | `data-analysis`、`dashboard-review` | 数据分析与看板审查 |
 | 故障诊断专家 (`wuji-diagnostician`) | `incident-diagnosis`、`comfyui-debug-performance` | 只读故障诊断与性能证据分析 |
 | 文档与办公文件处理专家 (`wuji-document`) | `document-deck`、商务资料中的文件制作 | Word/PDF/表格/演示文档处理 |
-| 软件工程实现专家 (`wuji-engineer`) | `code-repair`、`code-implementation`、Python/Rust/Go/C++工程叶子、`ai-workflow-engineer`、`workbench-builder` | 软件实现、缺陷修复与语言/API专项 |
+| 软件工程实现专家 (`wuji-engineer`) | `code-repair`、`code-implementation`、Python/Rust/Go/C++工程叶子、`ai-workflow-engineer`、`workbench-builder` | 软件实现、缺陷修复与语言/API专项；RunningHub 模型本地检查/副本按需加载 [模型副本指引](runninghub-model-copies.md)；已部署服务的兼容升级按需加载 `server-delivery-upgrades` |
 | 代码与系统探查专家 (`wuji-explorer`) | `software-architecture`、`software-reverse` 的只读探查面 | 入口、调用链、数据流和副作用取证 |
 | 文件整理专家 (`wuji-file-operator`) | `file-operations` | 有界文件归类、映射与可恢复操作 |
 | 影视策划与分镜专家 (`wuji-film-planner`) | `screenwriter`、`visual-storyboard`、`art-director`、`comic-storyboard`、`video-copywriter`、`studio-producer` | 剧本、分镜、美术和影视生产计划 |
@@ -44,8 +44,8 @@
 | 前端界面与视觉设计专家 (`wuji-frontend-visual`) | `frontend-visual`、工作台界面部分 | 前端实现、视觉与可用性审查 |
 | 音视频与媒体质量审查专家 (`wuji-media-reviewer`) | `media-quality-review` | 独立媒体质量与集成审查 |
 | 动效制作专家 (`wuji-motion-graphics`) | `motion-graphics` | 当前仅限已记录的动效工具链和格式范围 |
-| 内容发布与渠道交付专家 (`wuji-publisher`) | `publication-delivery`、`content-operations` 的发布动作 | 精确授权下发布并回读状态 |
-| 调研与资料核查专家 (`wuji-researcher`) | `research`、`knowledge-base-qa` | 有来源边界的调研与资料问答 |
+| 内容发布与渠道交付专家 (`wuji-publisher`) | `publication-delivery`、`content-operations` 的发布动作 | 精确授权下发布并回读状态；RunningHub 模型提交、规则核对和判重诊断按需加载 [模型副本指引](runninghub-model-copies.md) |
+| [调研与资料核查专家](../experts/wuji-researcher.md) (`wuji-researcher`) | `research`、`knowledge-base-qa` | 有来源边界的调研、公开情报搜集与资料问答；按需使用 [Scrapling](scrapling.md) 采集和提取公开网页 |
 | 软件逆向分析专家 (`wuji-reverse`) | `software-reverse`、授权静态分析 | 授权目标的只读行为重建 |
 | Skill 设计与打包专家 (`wuji-skill-packager`) | `skill-packager`、演进审查中的打包面 | 项目内Skill与插件整理、许可和验证 |
 | 软件测试与交付验证专家 (`wuji-tester`) | 修复/ComfyUI/交付验收中的独立验证面 | 测试编写与独立验收，不实现被测源码 |
@@ -53,6 +53,12 @@
 | 内容写作与平台改写专家 (`wuji-writer`) | `writing`、`multi-platform-distribution`、`topic-selection`、`screenwriter`、`video-copywriter`、内容运营建议 | 内容写作、选题与渠道改写；不代发布 |
 
 同一P3来源可为不同消费者提供互补能力；它不会因此恢复成旧的独立派发角色。实际任务选择只使用26个 `p5/expert/*` 身份。没有列出的工具、格式、平台权限或专业验收均不由角色名称推定。
+
+### 服务器交付与兼容升级路由
+
+- 已部署客户服务涉及规则包导入兼容性、保留客户定制、服务端协议升级、异步任务与回调、多副本持久化或 Docker 源码重建交付时，主责为「软件工程实现专家」`p5/expert/wuji-engineer`，按需加载已安装的 `server-delivery-upgrades` Skill。先核对客户实际收到的版本和部署入口，再决定规则包、增量补丁或新版服务端；只分析兼容性时保持只读。
+- 需要独立验证交付物时，再启用「软件测试与交付验证专家」`p5/expert/wuji-tester`，按该 Skill 的离线验收场景核对实际产物；不让测试专家实现被测源码。「软件架构设计专家」`p5/expert/wuji-architect` 仅在架构方案确有需要时参与只读分析。
+- 仅调整图片、字体、提示词、素材或普通前端界面，且不触及已部署服务的导入、协议、存储、部署或交付验收时，不加载此 Skill；按原有创作或前端职责选路。
 
 ### 影视拉片与二创路由
 
@@ -62,6 +68,15 @@
 - 两个 Skill 已在当前 Codex 环境提供时按需调用；当前会话仍须确认实际发现及依赖。没有真实观片/听音证据时保留 `unknown`，不把自动切点、帧差、字幕或 ASR 当成人工复核。
 
 `wuji-reverse` 的中文功能名为**软件逆向分析专家**。需要专用分析能力时，按需加载仓库级 `.agents/skills/software-reverse-analysis/SKILL.md`；附带工具只归该专家按任务使用，不作为全局常驻能力。该 Skill 当前包含离线 v8asm `.jsc` 分析器，版本 profile 和解析门槛以 Skill 文档为准；其他格式使用当前会话已有的本地工具，不自动下载或安装依赖。
+
+## 无极媒体工作室 VIP MCP 按需绑定
+
+- 音视频制作专家：`mcp__wuji_studio_vip__generate_image` / `generate_video`，承担实际生图、GIF 和视频任务。
+- 前端界面与视觉设计专家：按页面素材需要使用同一 VIP `generate_image`。
+- 内容写作与平台改写专家：用户选择工作室文本模型或模板时使用同一 VIP `generate_text`。
+- 影视策划与分镜、动效、办公文件等消费者按需将生成素材需求交给对应制作专家，继续保持原有职责边界。
+
+具体工具、异步任务、模板、输出目录和授权边界见 [VIP MCP 调用指引](wuji-studio-vip-mcp.md)。阿极派发时把相关专家卡、这份指引及本任务授权范围一并交给分身。当前分身没有这些工具时由阿极在同一 VIP 实例代调，不假定工具继承，不自动切换普通版或 provider。只读连通与实际生成验收分开记录。
 
 ## 飞书能力按意图加载
 

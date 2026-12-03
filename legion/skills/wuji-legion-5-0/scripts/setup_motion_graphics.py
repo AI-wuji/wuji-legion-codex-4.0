@@ -118,7 +118,7 @@ def main() -> int:
     parser.add_argument("--chrome", type=Path)
     parser.add_argument("--ffmpeg", type=Path)
     parser.add_argument("--motion-source-zip", type=Path,
-                        help="Completed FluxDown ZIP for the pinned Huashu Motion commit")
+                        help="Completed source ZIP for the pinned Huashu Motion commit")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
     if sys.platform != "win32":
@@ -146,7 +146,7 @@ def main() -> int:
     if not motion_archive.exists():
         if args.motion_source_zip is None:
             raise ValueError(
-                "Pinned Motion package is not cached; provide a completed FluxDown archive "
+                "Pinned Motion package is not cached; provide a completed source archive "
                 "with --motion-source-zip"
             )
         with tempfile.TemporaryDirectory(prefix="wuji-motion-source-") as temp_dir:
